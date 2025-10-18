@@ -1,0 +1,270 @@
+{
+  "info": {
+    "name": "Shop Backend API",
+    "description": "API для тестирования backend приложения 'Менеджер товаров'",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "v1", "health"]
+        },
+        "description": "Проверка состояния сервера"
+      },
+      "response": []
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products"]
+            },
+            "description": "Получить список всех товаров"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products", "1"]
+            },
+            "description": "Получить товар по ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Product (without image)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test Product from Postman\",\n  \"price\": 99.99,\n  \"description\": \"This is a test product created via Postman API\",\n  \"category\": \"electronics\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products"]
+            },
+            "description": "Создать новый товар без изображения (будет использовано placeholder)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Product (with image)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test Product with Image\",\n  \"price\": 149.99,\n  \"description\": \"This product has a custom image\",\n  \"category\": \"jewelry\",\n  \"image\": \"https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products"]
+            },
+            "description": "Создать новый товар с изображением"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Product Title\",\n  \"price\": 149.99,\n  \"description\": \"Updated product description\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products", "1"]
+            },
+            "description": "Обновить товар"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products", "1"]
+            },
+            "description": "Удалить товар"
+          },
+          "response": []
+        }
+      ],
+      "description": "Операции с товарами"
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/categories",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "categories"]
+            },
+            "description": "Получить список всех категорий"
+          },
+          "response": []
+        }
+      ],
+      "description": "Операции с категориями"
+    },
+    {
+      "name": "Test Scenarios",
+      "item": [
+        {
+          "name": "Full Test Flow",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products"]
+            },
+            "description": "1. Сначала выполните этот запрос, чтобы увидеть начальное состояние"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Test Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Test Product\",\n  \"price\": 199.99,\n  \"description\": \"This product was created during API testing\",\n  \"category\": \"jewelry\",\n  \"image\": \"https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products"]
+            },
+            "description": "2. Создайте тестовый товар"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Creation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products"]
+            },
+            "description": "3. Проверьте, что товар добавился (должно быть 6 товаров)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Last Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 299.99,\n  \"title\": \"Updated Postman Test Product\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/products/{{lastProductId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "v1", "products", "{{lastProductId}}"]
+            },
+            "description": "4. Обновите последний созданный товар (замените {{lastProductId}} на реальный ID)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Сценарии для полного тестирования API"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api/v1"
+    }
+  ]
+}
